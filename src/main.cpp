@@ -37,7 +37,7 @@ $execute {
 
 class $modify(MyPlayLayer, PlayLayer) {
 
-	bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
+	bool init(GJGameLevel* level, bool dontCreateObjects) {
 		if (!dic->getModStatus()) {
 			dic->getIconManager()->saveIconKit();
 			dic->initMod();
@@ -45,7 +45,7 @@ class $modify(MyPlayLayer, PlayLayer) {
 			dic->enableMod(this);
 		}
 
-		return PlayLayer::init(level, useReplay, dontCreateObjects);
+		return PlayLayer::init(level, dontCreateObjects);
 	}
 
 	void onQuit() {
@@ -124,8 +124,8 @@ class $modify(MyPauseLayer, PauseLayer) {
 		dicText->setScale(0.25f);
 		enableModToggler->addChild(dicText);
 
-		this->getChildByID("right-button-menu")->addChild(enableModToggler);
-		this->getChildByID("right-button-menu")->updateLayout();
+		this->getChildByID("main-layer")->getChildByID("right-button-menu")->addChild(enableModToggler);
+		this->getChildByID("main-layer")->getChildByID("right-button-menu")->updateLayout();
 	}
 
 public:

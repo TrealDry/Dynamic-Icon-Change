@@ -227,13 +227,15 @@ void DynamicIconChange::setMiniMode(PlayerObject* po, bool status) {
 
     if ( !this->modStatus ) return;
 
-    if (!status)    // update cube and ball after resize
-        if (po->m_isBall) 
+    if (!status) {  // update cube and ball after resize
+        if (po->m_isBall) {
             this->im->updateIcon(po, 2, ps->iconKit[2], false);
-
-        else if (!po->m_isShip && !po->m_isBall && !po->m_isBird && !po->m_isDart &&  // robtop is gay!
-		        !po->m_isRobot && !po->m_isSpider && !po->m_isSwing)                  // if is a cube
+        }
+        else if (!po->m_isShip  && !po->m_isBall   && !po->m_isBird && !po->m_isDart &&  // if is a cube
+		         !po->m_isRobot && !po->m_isSpider && !po->m_isSwing) {
             this->im->updateIcon(po, 0, ps->iconKit[0], false);
+        }
+    }
 }
 
 bool DynamicIconChange::generateIconList() {

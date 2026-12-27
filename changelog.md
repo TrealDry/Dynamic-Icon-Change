@@ -1,3 +1,6 @@
+# 0.5.2
+- Changed geode sdk version from 5.1.0 to 6.2.0.
+
 # 0.5.1
 - Changed geode sdk version from 4.3.1 to 5.1.0.
 
